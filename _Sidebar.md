@@ -1,3 +1,0 @@
-* hhjhjhjhj
-* ölööllö
-* lööälälölä
