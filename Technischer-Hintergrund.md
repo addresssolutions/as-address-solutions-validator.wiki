@@ -10,7 +10,7 @@ Der so zur Verfügung gestellte Dienst wird als kostenlose Test- und Evaluierung
 
 ***
 
-_Konkret kommen im Hintergrund hier der AS XMLRPC-Server/CB und /PB zum Einsatz, zu denen Sie hier http://www.address-solutions.de/asxmlrpcserv.html ein paar Zusatzinformationen finden. Wenn die zu prüfenden Daten Ihr Haus/Netzwerk nicht verlassen sollen, können Sie selbstverständlich einen eigenen AS XMLRPC-Server betreiben. Hierfür ist der Erwerb der entsprechenden Lizenz notwendig. Unabhängig davon sichern wir natürlich zu, dass die an unseren Dienst übermittelten Anfragen weder gespeichert, noch ausgewertet, und erst recht nicht an Dritte weitergegeben wird._
+_Konkret kommen im Hintergrund hier der AS XMLRPC-Server/CB und /PB zum Einsatz, zu denen Sie hier http://www.address-solutions.de/asxmlrpcserv.html ein paar Zusatzinformationen finden. Wenn die zu prüfenden Daten Ihr Haus/Netzwerk nicht verlassen sollen, können Sie selbstverständlich einen eigenen AS XMLRPC-Server betreiben. Hierfür ist der Erwerb der entsprechenden Lizenz notwendig. Unabhängig davon sichern wir natürlich zu, dass die an unseren Dienst übermittelten Anfragen weder gespeichert, noch ausgewertet, und erst recht nicht an Dritte weitergegeben werden._
 
 
   
