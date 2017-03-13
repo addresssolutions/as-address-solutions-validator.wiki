@@ -19,7 +19,7 @@ In der vorliegenden Version bieten wir folgende Funktionen
 ### ASValidateSalutation
 Die Funktion wird benutzt, um den Inhalt eines Anredefelds zu prüfen. Der Funktionsufruf lautet:
 
-`as_address_solutions_validator.ASValidateFirstname(req, <callbackfunction>);`
+`as_address_solutions_validator.ASValidateSalutation(req, <callbackfunction>);`
 
 Als Request-Parameter wird dabei ein Objekt der Struktur **as_address_solutions_validator.ASValidateNameRequest** übergeben, das folgende Elemente besitzt:
 * VersionInput (z.Zt. immer "1")
@@ -81,6 +81,77 @@ ReleaseInfo            : 3.1
 GeneralStatus          : 0
 ValidationCode         : 3
 ValidationMessage      : (Dr) ist ein Titel
+==============================================
+```
+
+***
+
+### ASValidateTitle
+Die Funktion wird benutzt, um den Inhalt eines Titelfeldes zu prüfen. Der Funktionsufruf lautet:
+
+`as_address_solutions_validator.ASValidateTitle(req, <callbackfunction>);`
+
+Als Request-Parameter wird dabei ein Objekt der Struktur **as_address_solutions_validator.ASValidateNameRequest** übergeben, das folgende Elemente besitzt:
+* VersionInput (z.Zt. immer "1")
+* Countrycode ("de", "nl", "gb") wenn unsicher/mehrsprachig, dann "de"
+* Namenselement (hier: Titel), das validiert werden soll, z.B. "Dr.", "Dipl.-Ing."
+
+Die Rückgabe erfolgt in einem Objekt **as_address_solutions_validator.ASValidateNameResponse**, das die folgende Struktur aufweist:
+* ReleaseInfo (z.Zt. "3.1")
+* GeneralStatus ("0" bei erfolgreichem Funktionsaufruf und erfolgreicher Ausführung, <> 0 sonst)
+* ValidationCode
+ - "1": Feldinhalt korrekt
+ - "2": Feldinhalt enthält keinen Titel, aber eindeutig andere Bedeutung, z.B. Nachname bei Eingabe "Geerken"
+ - "3": Feldinhalt enthält keinen Titel, hat aber mehrere andere Bedeutungen, z.B. Vor- und Nachname bei Eingabe "Frank"
+ - "4": Feldinhalt ist ein unbekanntes Wort, z.B. "wrscsf" 
+* ValidationMessage
+ - z.B. "Geerken" ist ein Titel bei ValidationCode 2
+ - "Frank" hat verschiedene andere Bedeutungen bei 3
+
+**Implementierung**
+
+```
+// use the address solutions library
+var as_address_solutions_validator = require('./public/vendor/as-address-solutions-validator/dist/as-address-solutions-validator.js');  
+
+function call_as_validate_title(titel) {
+  var as_req = new as_address_solutions_validator.ASValidateNameRequest(
+    1,                                  // VersionInput
+    "de",                               // Countrycode
+    titel) ;                            // Titel, der validiert werden soll
+
+  as_address_solutions_validator.ASValidateTitle(as_req, function (error, response) {
+    if (error) {
+      console.log("error response von ASValidateName: " + error.ErrorStatus + "/" + error.ErrorMessage);
+    }
+    else {
+      // following elements are delivered in response (cf as-address-solutions-validator.js)
+      // ReleaseInfo: ReleaseInfo of used Server
+      // GeneralStatus: general Status (tbd)
+      // ValidationCode: Validation Code 1: Element ok, 2: Not OK, but could stay here, 3: not OK should be moved
+      // ValidationMessage: Message zur Validierung
+      console.log('');
+      console.log('==============================================');
+      console.log('ReleaseInfo            : '+ response.ReleaseInfo);
+      console.log('GeneralStatus          : '+ response.GeneralStatus);
+      console.log('ValidationCode         : '+ response.ValidationCode);
+      console.log('ValidationMessage      : '+ response.ValidationMessage);
+      console.log('==============================================');
+      console.log('');
+    }
+  });
+}
+
+call_as_validate_title("Dr.");
+```
+
+**Ausgabe**
+```
+==============================================
+ReleaseInfo            : 3.1
+GeneralStatus          : 0
+ValidationCode         : 1
+ValidationMessage      : 
 ==============================================
 ```
 
