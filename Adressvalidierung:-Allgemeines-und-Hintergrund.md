@@ -1,4 +1,4 @@
-# Für wen ist dieses Modul gedacht?
+## Für wen ist dieses Modul gedacht?
 
 Sie betreiben eine Webseite und stellen Ihren Kunden/Interessenten eine Seite zur Verfügung, auf der man sich registrieren kann und dabei auch die Namen und Anschriften erfasst werden? Dann kennen Sie das Problem, dass diese Angaben durch den Anwender oft versehentlich unvollständig, falsch oder gar bewusst fehlerhaft eingegeben werden. Denn auch sogenannte Fake-Adressen sind ein Problem mit zwar gelegentlich phantasievollen aber nicht existenten Namen und Adressen.
 
@@ -8,7 +8,7 @@ https://manandtime.de:9002/address_validation_mask_
 Beispiel-Screenshot einer Eingabeprüfung 
 ![Adressvalidierung mit as-address-solutions-validator](https://github.com/addresssolutions/as-address-solutions-validator/blob/master/doc/val-sample.png)
 
-# Die Problematik
+## Die Problematik
 
 Die erste Kategorie der o.g. Fehlerquellen ist vermutlich die häufigste. Dabei handelt es sich um die Dateneingabe tatsächlich interessierter Personen oder Kunden, die eigentlich ein Interesse daran haben, ihre Daten korrekt zu hinterlegen, weil sie vielleicht etwas bestellen und die Lieferung ja auch ankommen soll. Aber wie schnell hat man sich vertippt und statt "Andreas" "Anrdeas" eingegeben oder "Rlf" statt "Ralf". Auch das Platzieren von Namenselementen in die falschen Felder kommt vor, z.B. das Vertauschen von Vor- und Nachnamen oder der Titel wird irgendwo im Namen abgelegt - nur nicht im dafür vorgesehenen Titelfeld. Eine andere, nicht selten auftretende und unangenehme Fehlerquelle ist die falsche Auswahl einer Anrede bzw. des Gender-Kennzeichens. Unangenehm ist es deshalb, weil Sie Ihren Kunden künftig mit "Herr" statt "Frau" ansprechen bzw. umgekehrt. Dies sieht wohl kein Kunde gerne. Vermutlich hat jeder diese Erfahrung selbst schon einmal gemacht. Nicht zuletzt ist aber auch die korrekte Schreibweise eines Namens nicht unbedeutend. Gerade im Zeitalter der mobilen Web-Clients wie Smartphones oder Tablets wird der Name und/oder die Anschrift durch den Benutzer oft nicht in sorgfältiger Groß-/Kleinschreibung eingetragen oder Umlaute werden falsch erfasst, etc. Angeschrieben werden möchte man als Kunde aber dennoch in einer landes-/kulturüblich korrekten Weise. Schließlich ist man Kunde und der Anbieter sollte einem ja die gebührende Aufmerksamkeit zukommen lassen. Bei den bisher beschriebenen Problemfällen und Beispielen haben wir uns auf die Namensfelder bezogen. Gleiches gilt natürlich auch für die postalischen Elemente, wie PLZ, Ort, Straße und Hausnummer. Deren korrekte Erfassung ist besonders dann von enormer Wichtigkeit, wenn neben der digitalen Anbieter-Kunde-Beziehung auch der traditionelle Postweg seinen Adressaten finden soll.   
 
@@ -20,7 +20,7 @@ Welcher Adress-Tabelle würden Sie ad-hoc mehr Vertrauen schenken? Richtig! Der 
 
 ![Beispiel korrigierte Adressdaten](https://github.com/addresssolutions/as-address-solutions-validator/blob/master/doc/adr-korr.png)
 
-# Wie schafft man das?
+## Wie schafft man das?
 
 Es gibt verschiedene Wege zur Datenqualität, die hier kurz angerissen werden
 1. Bereinigung/Korrektur der Daten im Backend-System.
