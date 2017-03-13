@@ -15,8 +15,8 @@ Dieses Modul bietet Schnittstellen zum Aufruf verschiedener Validierungsfunktion
 
 
 ## Installation
-Zur Installation Clonen Sie das Repository https://github.com/addresssolutions/as-address-solutions-validator.git oder laden Sie das ZIP-File per Download herunter und entpacken es. Kopieren oder verschieben Sie das Verzeichnis in die bei Ihnen übliche Verzeichnisstruktur für node-Drittsoftware innerhalb Ihres Projekts, z.B. in /public/vendor/as-address-solutions-validator/dist/ 
-Abschließend führen Sie mit npm noch die Installation des xmlrpc Moduls durch, die für die Kommunikation mit den Services benötigt wird
+Zur Installation Clonen Sie das Repository https://github.com/addresssolutions/as-address-solutions-validator.git oder laden Sie das ZIP-File per Download herunter und entpacken es. Kopieren oder verschieben Sie das Verzeichnis in die bei Ihnen übliche Verzeichnisstruktur für node-Drittsoftware innerhalb Ihres Projekts, z.B. in /public/vendor/as-address-solutions-validator/dist/. 
+Abschließend führen Sie mit npm noch die Installation des xmlrpc Moduls durch, die für die Kommunikation mit den Services benötigt wird.
 
 ... fertig!
 
@@ -24,7 +24,7 @@ Abschließend führen Sie mit npm noch die Installation des xmlrpc Moduls durch,
 Angenommen Sie benutzen üblicherweise das Verzeichnis C:\develop\node\ für Ihre Node JS Entwicklungen. Kopieren Sie dann den Inhalt des Clone-Verzeichnis bzw. des ZIP-Files as-address-solutions-validator-master unterhalb dieses Verzeichnisses, so dass Sie folgende Struktur erhalten:
 
 
-´´´
+```
 C:\
 +-- develop\
     +-- node\
@@ -65,7 +65,7 @@ GeneralStatus          : 0
 ValidationCode         : 0
 ValidationMessage      :
 ==============================================
-´´´
+```
 
 
 
