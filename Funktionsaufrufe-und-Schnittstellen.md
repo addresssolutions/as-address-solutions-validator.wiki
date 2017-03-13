@@ -30,8 +30,13 @@ Die Rückgabe erfolgt in einem Objekt **as_address_solutions_validator.ASValidat
 * ReleaseInfo (z.Zt. "3.1")
 * GeneralStatus ("0" bei erfolgreichem Funktionsaufruf und erfolgreicher Ausführung, <> 0 sonst)
 * ValidationCode
-"1": Feldinhalt korrekt
-"2": Feldinhalt enthält keine Anrede, aber eindeutig andere Bedeutung, z.B. Titel bei Eingabe "Dr."
-"3": Feldinhalt enthält keine Anrede, hat aber mehrere andere Bedeutungen, z.B. Vor- und Nachname bei Eingabe "Frank"
-"4": Feldinhalt ist ein unbekanntes Wort, z.B. "wrscsf" 
+ - "1": Feldinhalt korrekt
+ - "2": Feldinhalt enthält keine Anrede, aber eindeutig andere Bedeutung, z.B. Titel bei Eingabe "Dr."
+ - "3": Feldinhalt enthält keine Anrede, hat aber mehrere andere Bedeutungen, z.B. Vor- und Nachname bei Eingabe "Frank"
+ - "4": Feldinhalt ist ein unbekanntes Wort, z.B. "wrscsf" 
 * ValidationMessage
+ - z.B. "Dr" ist ein Titel bei ValidationCode 2
+
+**Implementierung**
+
+
