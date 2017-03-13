@@ -1,5 +1,3 @@
-# Einleitung
-
 Das Modul **_as-address-solutions-validator_** ist zur Verwendung mit serverseitigem JavaScript entwickelt und lässt sich auf einfache Art und Weise in Webseiten integrieren, die diese Technik verwenden, vorzugsweise in Node JS.
 
 Es werden Funktionen für das Prüfen und Korrigieren von Adressdaten bereitgestellt, die in Webseiten zur Erfassung von sogenannten Kunden-Stammdaten eingebaut werden können. Somit kann sichergestellt werden, dass schon bei der Erfassung der Stammdaten, wie Vor- und Nachname, Titel, Anrede, PLZ, Ort, Straße und Hausnummer (um die wichtigsten zu nennen), diese korrekt und in einer standardisierten Art in das hinter der Webseite liegende System gelangen.
@@ -14,6 +12,10 @@ Dieses Modul bietet Schnittstellen zum Aufruf verschiedener Validierungsfunktion
 * Anredegenerierung und -korrektur
 * Prüfung der postalischen Daten und Korrektur/Autoergänzung bei zweifelsfreier Rerferenz (z.B. "52223 Stollberg, Keiserplatz 6" korrigieren nach "52222 Stolberg, Kaiserplatz 6"
 * Generieren von Auswahllisten für PLZ, Ort und Straßenname
+
+
+# Installation
+Zur Installation Clonen Sie das Repository https://github.com/addresssolutions/as-address-solutions-validator.git oder laden Sie das ZIP-File per Download herunter und entpacken es. Legen Sie das Verzeichnis 
 
 
 ***
