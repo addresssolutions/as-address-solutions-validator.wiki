@@ -155,4 +155,18 @@ ValidationMessage      :
 ==============================================
 ```
 
+
 ***
+
+
+### ASValidateFirstname, ASValidateLastname
+Die Funktion wird benutzt, um den Inhalt des Vor- bzw. Nachnamensfeldes zu prüfen. Die Funktionsufrufe lauten:
+
+`as_address_solutions_validator.ASValidateFirstname(req, <callbackfunction>);`
+`as_address_solutions_validator.ASValidateLastname(req, <callbackfunction>);`
+
+Hinsichtlich der Übergabe der Parameter und Rückgabe der Ergebnisse wird auf die beiden oben beschriebenen Funktionen ASValidateSalutation und ASValidateTitle verwiesen. Die Verwendung ist analog.
+
+
+***
+
