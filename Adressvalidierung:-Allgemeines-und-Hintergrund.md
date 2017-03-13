@@ -1,4 +1,4 @@
-# Für wen ist dieses Modul?
+# Für wen ist dieses Modul gedacht?
 
 Sie betreiben eine Webseite und stellen Ihren Kunden/Interessenten eine Seite zur Verfügung, auf der man sich registrieren kann und dabei auch die Namen und Anschriften erfasst werden? Dann kennen Sie das Problem, dass diese Angaben durch den Anwender oft versehentlich unvollständig, falsch oder gar bewusst fehlerhaft eingegeben werden. Auch sogenannte Fake-Adressen sind ein Problem mit zwar gelegentlich phantasievollen aber nicht existenten Namen und Adressen.
 
@@ -17,17 +17,28 @@ Welcher Adress-Tabelle würden Sie ad-hoc mehr Vertrauen schenken? Richtig! Der 
 # Wie schafft man das?
 
 Es gibt verschiedene Wege zur Datenqualität, die hier kurz angerissen werden
-* Bereinigung/Korrektur der Daten im Backend-System.
-* Syntaktische Prüfungen bei der Erfassung
-* Semantische Prüfungen bei der Erfassung
+1. Bereinigung/Korrektur der Daten im Backend-System.
+1. Syntaktische Prüfungen bei der Erfassung
+1. Semantische Prüfungen bei der Erfassung
 
 Die erste Methode bedeutet eine nachträgliche Bereinigung der Stammdaten, nachdem der Kunde sich erfolgreich angemeldet hat. Dafür müssen Methoden, Ressourcen und auch Manpower aktiviert werden, die mangelhafte Daten identifizieren und korrigieren. Nicht alles geht automatisch, daher ist oft der manuelle Eingriff erforderlich. Auch muss wahrscheinlich Kontakt zum Kunden aufgenommen werden, da man die von ihm autorisierten Daten verändert, was rechtlich oft nicht unproblematisch ist. Darüber hinaus muss man dafür sorgen, dass die (fehlerhaften) Daten in nachgelagerten Systemen korrigiert werden, falls sie vorab schon automatisch weitergeleitet wurden. Insgesamt ist diese Methode daher so weit wie möglich zu vermeiden und auf ein Minimum zu reduzieren. Sich auf dieses Verfahren als alleiniges Datenqualitäts-Werkzeug zu beschränken ist zwar besser als Nichts, aber die aufwendigste und kostenintensivste Vorgehensweise.
 
 Die zweitgenannte Maßnahme, syntaktische Prüfungen bei der Erfassung durchzuführen, scheint naheliegend. Es existiert eine Vielzahl verschiedener Validierungskomponenten für die unterschiedlichsten Technologien, die recht einfach implementiert werden können. Dabei werden meist Funtionalitäten zur Verfügung gestellt, mit denen die (syntaktischen) Inhalte bestimmter Felder geprüft werden, also z.B. kann die Mindestlänge eines Textfeldes geprüft werden oder die Eingabe auf "normale" Buchstaben (z.B. für die Namenseingabe) eingegrenzt werden. Für Postleitzahlen beispielsweise würde man in Deutschland nur Ziffern zulassen. Ebenso werden meist Möglichkeiten geboten, per Regulären Ausdrücken den Aufbau einer Email-Adresse o.ä. wohl strukturierte Daten zu validieren.
-Im Falle des serverseitigen Javascripts seien hier exemplarisch folgenden Module genannt:
+Im Falle des serverseitigen Javascripts seien hier exemplarisch folgenden Module genannt, die ausgewählt wurden, weil sie auch Bootstrap unterstützen. Es gibt noch viele andere Module - vielleicht auch noch bessere, aber aus eigenen Tests was Handling und Einbindungsmöglichkeiten angeht, gefällt uns der 1000hz bootstrap-validator besonders.
  
+* https://github.com/formvalidation/formvalidation
+* https://github.com/1000hz/bootstrap-validator
+
+Neben diesen Validierungspaketen ist es oft sinnvoll sogenannte "Input-Mask" Komponenten zu verwenden. Diese bieten die Möglichkeit, das Format eines Eingabefeldes mit einer Maske vorzubelegen, die die Eingabe schon von vorn herein auf bestimmte Möglichkeiten einschränkt. Bei der Postleitzahl lässt sich somit beispielsweise für deutsche Adressen definieren, dass das Eingabefeld genau fünf Ziffern enthalten muss und somit das Feld erst dann erfolgreich verlassen werden kann, wenn dies erfüllt ist. In den Niederlanden könnte man eine Maske definieren, mit der die dort verwendete Postleitzahlstruktur von vier Ziffern und zwei Buchstaben (z.B. "6422 RA") abgebildet wird. Eine schöne und sehr empfehlenswerte Komponente für ein Inputmasken-Modul ist hier zu finden:
+
+* https://github.com/RobinHerbots/Inputmask
+
+Die syntaktische Datenprüfung bei der Erfassung bietet so also schon einmal eine gute Basis, grundsätzliche Eingabefehler zu vermeiden. Für viele Fehlerquellen bei der Erfassung von Kundenstammdaten reicht das aber oft noch nicht aus. Auch viele der Problemfälle aus o.g. Beispielen hilft eine rein Feld-basierte Prüfung nicht. Die PLZ "50826" besteht zwar syntaktisch korrekt aus 5 Ziffern, jedoch existiert diese PLZ überhaupt nicht. Genauso ist die Anrede "Frau" für "Meier, Paul" zwar generell eine gültige Feldeingabe, passt aber nicht zum Geschlecht des Vornamens. Oder der Nachname "Greeken", der zwar prinzipiell die Anforderung erfüllt, nur Buchstaben zu enthalten, mindestens zwei und per Definition höchstens 40 Zeichen lang zu sein, aber kein existierender Nachname ist. An dieser Stelle ist dann der Einsatz einer intelligenteren Software erforderlich: _**as-address-solutions-validator **_ übernimmt diese Aufgaben!
+
+Dieses Modul greift auf die Komponenten _**AS ConvertBox**_ und _**AS PostBox**_ zu, die als Service angesprochen werden. Weiterführende Informationen zu diesen Standard-Softwarekomponenten finden Sie auf unserer Homepage [AS Address Solutions](www.address-solutions.de)) bzw. mit den direkten Links: [AS ConvertBox](http://www.address-solutions.de/asconvertbox.html) und [AS PostBox](http://www.address-solutions.de/aspostbox.html)
 
 
 
 
- 
+
+
