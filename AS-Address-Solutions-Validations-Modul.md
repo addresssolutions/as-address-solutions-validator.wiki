@@ -14,7 +14,7 @@ Dieses Modul bietet Schnittstellen zum Aufruf verschiedener Validierungsfunktion
 * Generieren von Auswahllisten für PLZ, Ort und Straßenname
 
 
-# Installation
+## Installation
 Zur Installation Clonen Sie das Repository https://github.com/addresssolutions/as-address-solutions-validator.git oder laden Sie das ZIP-File per Download herunter und entpacken es. Legen Sie das Verzeichnis 
 
 
