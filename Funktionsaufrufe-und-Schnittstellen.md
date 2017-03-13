@@ -170,3 +170,112 @@ Hinsichtlich der Übergabe der Parameter und Rückgabe der Ergebnisse wird auf d
 
 ***
 
+
+### ASConvertName
+Die Funktion wird benutzt, um den Inhalt der Namensfelder Anrede, Titel, Vorname und Nachname zu strukturieren und standardisieren. Dabei werden alle Namenselemente aus den Eingabefeldern geprüft und im Interpretationsmodul der AS ConvertBox verarbeitet. Sollten sich in der dort ermittelten Prüfung Änderungen zum Inhalt der einzelnen Felder bzgl. Struktur und/oder Schreibweise ergeben, so wird die so erzeugte Ausgabe zurückgeliefert und ein entsprechender Statuscode mit Meldung geliefert.
+
+Der Funktionsufruf lautet:
+
+`as_address_solutions_validator.ASConvertName(req, <callbackfunction>);`
+
+Als Request-Parameter wird dabei ein Objekt der Struktur **as_address_solutions_validator.ASConvertNameRequest** übergeben, das folgende Elemente besitzt:
+* VersionInput (z.Zt. immer "1")
+* Countrycode ("de", "nl", "gb") wenn unsicher/mehrsprachig, dann "de"
+* Namenselement (hier: Anrede), das validiert werden soll, z.B. "Herr", "Mrs"
+
+Die Rückgabe erfolgt in einem Objekt **as_address_solutions_validator.ASConvertNameResponse**, das die folgende Struktur aufweist:
+* ReleaseInfo (z.Zt. "3.1")
+* GeneralStatus  
+ - "1": Name einer natürlichen Person erkannt und 
+ - "2": Name einer natürlichen Person erkannt und 
+ - "3": Name einer natürlichen Person erkannt und 
+ - "4": Name einer natürlichen Person erkannt und 
+ - "5": Name einer natürlichen Person erkannt und 
+ - "6: Name einer natürlichen Person erkannt und 
+ - "7": Name einer natürlichen Person erkannt und 
+ - "8": Name einer natürlichen Person erkannt und 
+ - "9": Name einer natürlichen Person erkannt und 
+* ConversionMessage: informational text to conversion
+* SalutationOutput: korrigierte Anrede (ggf. korrigiert)
+* SalutationOutputMessage: Hinweis zur Anrede, z.B. "Anrede generiert"
+* TitleOutput: see Salution
+* TitleOutputMessage
+* FirstnameOutput
+* FirstnameOutputMessage
+* LastnameOutput
+* LastnameOutputMessage
+
+
+**Implementierung**
+
+```
+// use the address solutions library
+var as_address_solutions_validator = require('./public/vendor/as-address-solutions-validator/dist/as-address-solutions-validator.js');
+
+function call_as_convert_name(anrede, titel, vorname, nachname) {
+  var as_req = new as_address_solutions_validator.ASConvertNameRequest(
+    1,                                  // VersionInput
+    "de",                               // Countrycode
+    anrede,                             // Anrede leer, soll generiert werden
+    titel,                              // Titel, leer, soll aus Gesamtnamen gezogen werden
+    vorname,                            // Vorname leer, soll aus Gesamtnamen gezogen werden
+    nachname);// (Nach)name
+
+  as_address_solutions_validator.ASConvertName(as_req, function (error, response) {
+    if (error) {
+      console.log("error response von ASConvertName: " + error.ErrorStatus + "/" + error.ErrorMessage);
+    }
+    else {
+      // following elements are delivered in response (cf as-address-solutions-validator.js)
+      // ReleaseInfo: ReleaseInfo of used Server
+      // GeneralStatus: general Status (1=everything fine no conversion needed, 2=slight corrections, ...)
+      // ConversionMessage: informational text to conversion
+      // SalutationOutput: corrected Salutation output
+      // SalutationOutputMessage: message about (wrong) content in Salution field
+      // TitleOutput: see Salution
+      // TitleOutputMessage
+      // FirstnameOutput
+      // FirstnameOutputMessage
+      // LastnameOutput
+      // LastnameOutputMessage
+      console.log('');
+      console.log('==============================================');
+      console.log('ReleaseInfo            : '+ response.ReleaseInfo);
+      console.log('GeneralStatus          : '+ response.GeneralStatus);
+      console.log('ConversionMessage      : '+ response.ConversionMessage);
+      console.log('SalutationOutput       : '+ response.SalutationOutput);
+      console.log('SalutationOutputMessage: '+ response.SalutationOutputMessage);
+      console.log('TitleOutput            : '+ response.TitleOutput);
+      console.log('TitleOutputMessage     : '+ response.TitleOutputMessage);
+      console.log('FirstnameOutput        : '+ response.FirstnameOutput);
+      console.log('FirstnameOutputMessage : '+ response.FirstnameOutputMessage);
+      console.log('LastnameOutput         : '+ response.LastnameOutput);
+      console.log('LastnameOutputMessage  : '+ response.LastnameOutputMessage);
+      console.log('==============================================');
+      console.log('');
+    }
+  });
+}
+
+
+call_as_convert_name("", "", "", "dipl.-inform gustav gans, lehrer");
+```
+
+**Ausgabe**
+```
+==============================================
+ReleaseInfo            : 3.1
+GeneralStatus          : 3
+ConversionMessage      : Der Name ist valide, es wurden aber leichte Normkorrekturen durchgeführt. Überprüfen Sie Ihre Eingabe und betätigen Sie [OK und weiter] wenn alles korrekt ist.
+SalutationOutput       : Herr
+SalutationOutputMessage: (generiert!)
+TitleOutput            : Dipl.-Inform.
+TitleOutputMessage     : (gefunden)
+FirstnameOutput        : Gustav
+FirstnameOutputMessage : (in anderem Feld gefunden)
+LastnameOutput         : Gans
+LastnameOutputMessage  : (standardisiert/korrigiert)
+==============================================```
+
+***
+
