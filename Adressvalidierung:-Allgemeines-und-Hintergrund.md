@@ -1,9 +1,9 @@
 ## Für wen ist dieses Modul gedacht?
 
-Sie betreiben eine Webseite und stellen Ihren Kunden/Interessenten eine Seite zur Verfügung, auf der man sich registrieren kann und dabei auch die Namen und Anschriften erfasst werden? Dann kennen Sie das Problem, dass diese Angaben durch den Anwender oft versehentlich unvollständig, falsch oder gar bewusst fehlerhaft eingegeben werden. Denn auch sogenannte Fake-Adressen sind ein Problem mit zwar gelegentlich phantasievollen aber nicht existenten Namen und Adressen.
+Sie betreiben eine Webseite und stellen Ihren Kunden/Interessenten eine Seite zur Verfügung, auf der man sich registrieren kann wobei auch Name und Anschrift erfasst werden? Dann kennen Sie das Problem! Diese Angaben werden durch den Anwender oft versehentlich unvollständig, falsch oder gar bewusst fehlerhaft eingegeben. Denn auch sogenannte Fake-Adressen sind ein Problem mit zwar gelegentlich phantasievollen aber nicht existenten Namen und Adressen.
 
 _Wenn Ihnen dieses Thema bekannt ist, die Bedeutung und Hintergründe von Adressdatenqualität bewusst sind und Sie vornehmlich an technischen Informationen interessiert sind, wie unser Adress-Validierungs-Modul eingesetzt wird, können Sie direkt zu Seite 2 "Features und Installation" dieses Wikis gehen. Für alle Anderen seien die nachfolgende Ausführungen wärmstens empfohlen. Derjenige, der sich direkt an einem Live-Beispiel ein Bild machen möchte, sei auf diese Seite verwiesen:
-https://manandtime.de:9002/address_validation_mask_
+http://185.82.86.101:9001/address_validation_mask_
 
 Beispiel-Screenshot einer Eingabeprüfung 
 ![Adressvalidierung mit as-address-solutions-validator](https://github.com/addresssolutions/as-address-solutions-validator/blob/master/doc/val-sample.png)
