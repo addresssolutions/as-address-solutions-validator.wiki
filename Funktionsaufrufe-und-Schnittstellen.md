@@ -22,20 +22,20 @@ Die Funktion wird benutzt, um den Inhalt eines Anredefelds zu prüfen. Der Funkt
 `as_address_solutions_validator.ASValidateSalutation(req, <callbackfunction>);`
 
 Als Request-Parameter wird dabei ein Objekt der Struktur **as_address_solutions_validator.ASValidateNameRequest** übergeben, das folgende Elemente besitzt:
-* VersionInput (z.Zt. immer "1")
-* Countrycode ("de", "nl", "gb") wenn unsicher/mehrsprachig, dann "de"
-* Namenselement (hier: Anrede), das validiert werden soll, z.B. "Herr", "Mrs"
+* **VersionInput** (z.Zt. immer "1")
+* **Countrycode** ("de", "nl", "gb") wenn unsicher/mehrsprachig, dann "de"
+* **Namenselement** (hier: Anrede), das validiert werden soll, z.B. "Herr", "Mrs"
 
 Die Rückgabe erfolgt in einem Objekt **as_address_solutions_validator.ASValidateNameResponse**, das die folgende Struktur aufweist:
-* ReleaseInfo (z.Zt. "3.1")
-* GeneralStatus ("0" bei erfolgreichem Funktionsaufruf und erfolgreicher Ausführung, <> 0 sonst)
-* ValidationCode
- - "1": Feldinhalt korrekt
- - "2": Feldinhalt enthält keine Anrede, aber eindeutig andere Bedeutung, z.B. Titel bei Eingabe "Dr."
- - "3": Feldinhalt enthält keine Anrede, hat aber mehrere andere Bedeutungen, z.B. Vor- und Nachname bei Eingabe "Frank"
- - "4": Feldinhalt ist ein unbekanntes Wort, z.B. "wrscsf" 
-* ValidationMessage
- - z.B. "Dr" ist ein Titel bei ValidationCode 2
+* **ReleaseInfo** (z.Zt. "3.1")
+* **GeneralStatus** ("0" bei erfolgreichem Funktionsaufruf und erfolgreicher Ausführung, <> 0 sonst)
+* **ValidationCode**
+  - "1": Feldinhalt korrekt
+  - "2": Feldinhalt enthält keine Anrede, aber eindeutig andere Bedeutung, z.B. Titel bei Eingabe "Dr."
+  - "3": Feldinhalt enthält keine Anrede, hat aber mehrere andere Bedeutungen, z.B. Vor- und Nachname bei Eingabe "Frank"
+  - "4": Feldinhalt ist ein unbekanntes Wort, z.B. "wrscsf" 
+* **ValidationMessage**
+  - z.B. "Dr" ist ein Titel bei ValidationCode 2
 
 **Implementierung**
 
@@ -92,21 +92,21 @@ Die Funktion wird benutzt, um den Inhalt eines Titelfeldes zu prüfen. Der Funkt
 `as_address_solutions_validator.ASValidateTitle(req, <callbackfunction>);`
 
 Als Request-Parameter wird dabei ein Objekt der Struktur **as_address_solutions_validator.ASValidateNameRequest** übergeben, das folgende Elemente besitzt:
-* VersionInput (z.Zt. immer "1")
-* Countrycode ("de", "nl", "gb") wenn unsicher/mehrsprachig, dann "de"
-* Namenselement (hier: Titel), das validiert werden soll, z.B. "Dr.", "Dipl.-Ing."
+* **VersionInput** (z.Zt. immer "1")
+* **Countrycode** ("de", "nl", "gb") wenn unsicher/mehrsprachig, dann "de"
+* **Namenselement** (hier: Titel), das validiert werden soll, z.B. "Dr.", "Dipl.-Ing."
 
 Die Rückgabe erfolgt in einem Objekt **as_address_solutions_validator.ASValidateNameResponse**, das die folgende Struktur aufweist:
-* ReleaseInfo (z.Zt. "3.1")
-* GeneralStatus ("0" bei erfolgreichem Funktionsaufruf und erfolgreicher Ausführung, <> 0 sonst)
-* ValidationCode
- - "1": Feldinhalt korrekt
- - "2": Feldinhalt enthält keinen Titel, aber eindeutig andere Bedeutung, z.B. Nachname bei Eingabe "Geerken"
- - "3": Feldinhalt enthält keinen Titel, hat aber mehrere andere Bedeutungen, z.B. Vor- und Nachname bei Eingabe "Frank"
- - "4": Feldinhalt ist ein unbekanntes Wort, z.B. "wrscsf" 
-* ValidationMessage
- - z.B. "Geerken" ist ein Titel bei ValidationCode 2
- - "Frank" hat verschiedene andere Bedeutungen bei 3
+* **ReleaseInfo** (z.Zt. "3.1")
+* **GeneralStatus** ("0" bei erfolgreichem Funktionsaufruf und erfolgreicher Ausführung, <> 0 sonst)
+* **ValidationCode**
+  - "1": Feldinhalt korrekt
+  - "2": Feldinhalt enthält keinen Titel, aber eindeutig andere Bedeutung, z.B. Nachname bei Eingabe "Geerken"
+  - "3": Feldinhalt enthält keinen Titel, hat aber mehrere andere Bedeutungen, z.B. Vor- und Nachname bei Eingabe "Frank"
+  - "4": Feldinhalt ist ein unbekanntes Wort, z.B. "wrscsf" 
+* **ValidationMessage**
+  - z.B. "Geerken" ist ein Titel bei ValidationCode 2
+  - "Frank" hat verschiedene andere Bedeutungen bei 3
 
 **Implementierung**
 
@@ -179,31 +179,37 @@ Der Funktionsufruf lautet:
 `as_address_solutions_validator.ASConvertName(req, <callbackfunction>);`
 
 Als Request-Parameter wird dabei ein Objekt der Struktur **as_address_solutions_validator.ASConvertNameRequest** übergeben, das folgende Elemente besitzt:
-* VersionInput (z.Zt. immer "1")
-* Countrycode ("de", "nl", "gb") wenn unsicher/mehrsprachig, dann "de"
-* Namenselement (hier: Anrede), das validiert werden soll, z.B. "Herr", "Mrs"
+* **VersionInput** (z.Zt. immer "1")
+* **Countrycode** ("de", "nl", "gb") wenn unsicher/mehrsprachig, dann "de"
+* **Namenselement** (hier: Anrede), das validiert werden soll, z.B. "Herr", "Mrs"
 
 Die Rückgabe erfolgt in einem Objekt **as_address_solutions_validator.ASConvertNameResponse**, das die folgende Struktur aufweist:
-* ReleaseInfo (z.Zt. "3.1")
-* GeneralStatus  
- - "1": Name einer natürlichen Person erkannt und 
- - "2": Name einer natürlichen Person erkannt und 
- - "3": Name einer natürlichen Person erkannt und 
- - "4": Name einer natürlichen Person erkannt und 
- - "5": Name einer natürlichen Person erkannt und 
- - "6: Name einer natürlichen Person erkannt und 
- - "7": Name einer natürlichen Person erkannt und 
- - "8": Name einer natürlichen Person erkannt und 
- - "9": Name einer natürlichen Person erkannt und 
-* ConversionMessage: informational text to conversion
-* SalutationOutput: korrigierte Anrede (ggf. korrigiert)
-* SalutationOutputMessage: Hinweis zur Anrede, z.B. "Anrede generiert"
-* TitleOutput: see Salution
-* TitleOutputMessage
-* FirstnameOutput
-* FirstnameOutputMessage
-* LastnameOutput
-* LastnameOutputMessage
+* **ReleaseInfo** (z.Zt. "3.1")
+* **GeneralStatus**  
+  - "0": 'Unbekannter Fehler. Bitte Prüfen Sie erneut die Eingabe',
+  - "1": 'Der Name konnte validiert werden. Mit [OK und weiter] gelangen Sie zur Eingabe der Anschrift.',
+  - "2": 'Der Name ist valide, es wurden aber leichte Normkorrekturen durchgeführt. Überprüfen Sie Ihre Eingabe und betätigen Sie [OK und weiter] wenn alles korrekt ist.',
+  - "3": 'Es wurden Namenselemente verschoben bzw. Korrekturen durchgeführt. Überprüfen Sie das Ergebnis und betätigen Sie [OK und weiter] wenn alles korrekt ist.',
+  - "4": 'Ihre Angaben konnten nicht validiert und korrigiert werden. Überprüfen Sie Ihre Eingabe und betätigen Sie [OK und weiter] wenn alles korrekt ist.',
+  - "5": 'Unbekannter Fehler. Bitte Prüfen Sie erneut die Eingabe',
+  - "6": 'Wir haben eine Personengemeinschaft erkannt. Es kann nur eine Einzelperson registriert werden. Überprüfen Sie Ihre Eingabe und betätigen Sie [OK und weiter] wenn alles korrekt ist.',
+  - "7": 'Wir haben einen Personennamen erkannt, allerdings ist das Ergebnis unsicher. Überprüfen Sie Ihre Eingabe und betätigen Sie [OK und weiter] wenn alles korrekt ist.',
+  - "8": 'Wir haben unbekannte Namenselemente gefunden oder der Name ist nicht strukturierbar. Überprüfen Sie Ihre Eingabe und betätigen Sie [OK und weiter] wenn alles korrekt ist.',
+  - "9": 'Wir haben einen Hinweis auf einen Firmennamen gefunden. Es kann nur eine natürliche Einzelperson registriert werden. Überprüfen Sie Ihre Eingabe und betätigen Sie [OK und weiter] wenn alles korrekt ist.',
+* **ConversionMessage**: Erläuterungen zum Statuscode 0-9 (s.o.). _Die Texte sind im File as-language-pack.js im Array conversion_messages_de hinterlegt und können nach Bedarf dort geändert werden._ 
+* **SalutationOutput**: korrigierte Anrede (ggf. korrigiert)
+* **SalutationOutputMessage**: Hinweis zur Anrede wie das Feld behandelt wurde. Folgende Meldungen sind möglich: 
+  - (generiert): In der Eingabe war das Feld leer, es konnte aber aus dem Kontext ermittelt werden
+  - (standardisiert): Es wurden geringfügige Änderungen wie Groß-/Kleinschreibung durchgeführt
+  - (korrigiert): Das Feld war gefüllt, der Inhalt wurde aber korrigiert
+  - (in anderem Feld gefunden): Das Feld war leer, die Anrede konnte aber in einem anderen Feld gefunden werden
+  - (in anderes Feld verschoben): Der Feldinhalt war kein Anrede, konnte aber in das korrekte Feld (z.B. Titel) verschoben werden
+* **TitleOutput**: korrigierter Titel
+* **TitleOutputMessage**: vgl. SalutationOutputMessage
+* **FirstnameOutput**: korrigierter Vorname
+* **FirstnameOutputMessage**: vgl. SalutationOutputMessage
+* **LastnameOutput**: korrigierter Nachname
+* **LastnameOutputMessage**: vgl. SalutationOutputMessage
 
 
 **Implementierung**
@@ -268,13 +274,13 @@ ReleaseInfo            : 3.1
 GeneralStatus          : 3
 ConversionMessage      : Der Name ist valide, es wurden aber leichte Normkorrekturen durchgeführt. Überprüfen Sie Ihre Eingabe und betätigen Sie [OK und weiter] wenn alles korrekt ist.
 SalutationOutput       : Herr
-SalutationOutputMessage: (generiert!)
+SalutationOutputMessage: (generiert)
 TitleOutput            : Dipl.-Inform.
-TitleOutputMessage     : (gefunden)
+TitleOutputMessage     : (in anderem Feld gefunden)
 FirstnameOutput        : Gustav
 FirstnameOutputMessage : (in anderem Feld gefunden)
 LastnameOutput         : Gans
-LastnameOutputMessage  : (standardisiert/korrigiert)
+LastnameOutputMessage  : (korrigiert)
 ==============================================```
 
 ***
